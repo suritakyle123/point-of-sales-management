@@ -1,0 +1,1108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | FAZBEAR</title>
+
+    <script src="auth-guard.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f3f8;
+            color: #3b264d;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 250px;
+            padding: 25px 17px;
+            display: flex;
+            flex-direction: column;
+            background: #3b264d;
+            color: white;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 7px 25px;
+            border-bottom: 1px solid #5b456c;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #76519a;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            margin-top: 4px;
+            color: #cbbbd9;
+            font-size: 11px;
+        }
+
+        .nav-heading {
+            margin: 30px 10px 12px;
+            color: #bca9ce;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 47px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #e5dbea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #76519a;
+            color: white;
+        }
+
+        .nav-link.active {
+            font-weight: bold;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            min-width: 0;
+            margin-left: 250px;
+            padding: 32px;
+        }
+
+        /* HEADER */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            margin-bottom: 7px;
+            color: #76519a;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+        }
+
+        .page-header h1 {
+            color: #3b264d;
+            font-size: 29px;
+        }
+
+        .page-header p {
+            margin-top: 8px;
+            color: #897d93;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* HEADER ACTIONS */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        /* PROFILE */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 15px;
+            border: 1px solid #ebe5f0;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(59, 38, 77, 0.04);
+            color: inherit;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .profile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(59, 38, 77, 0.09);
+        }
+
+        .avatar {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #76519a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .avatar img {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-info strong {
+            display: block;
+            max-width: 180px;
+            overflow: hidden;
+            color: #3b264d;
+            font-size: 13px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .profile-info span {
+            display: block;
+            margin-top: 5px;
+            color: #897d93;
+            font-size: 11px;
+            text-transform: capitalize;
+        }
+
+        /* LOGOUT BUTTON */
+        .top-logout-btn {
+            padding: 13px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #dc3545;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .top-logout-btn:hover {
+            background: #b02a37;
+            transform: translateY(-2px);
+        }
+
+        /* WELCOME */
+        .welcome-section {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+            padding: 29px;
+            border-radius: 13px;
+            background: linear-gradient(120deg, #76519a, #4d3267);
+            color: white;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            top: -65px;
+            right: -35px;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 25px rgba(255,255,255,0.035),
+                        0 0 0 50px rgba(255,255,255,0.025);
+        }
+
+        .welcome-section h2 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 9px;
+            font-size: 23px;
+        }
+
+        .welcome-section p {
+            position: relative;
+            z-index: 1;
+            color: #e9dff1;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* STATISTICS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid #ebe5f0;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 3px 12px rgba(59, 38, 77, 0.05);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(59, 38, 77, 0.08);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .stat-card p {
+            color: #897d93;
+            font-size: 13px;
+        }
+
+        .stat-card .icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #f0e9f6;
+            color: #76519a;
+            font-size: 20px;
+        }
+
+        .stat-card h2 {
+            margin-top: 16px;
+            color: #3b264d;
+            font-size: 29px;
+        }
+
+        .stat-note {
+            display: block;
+            margin-top: 7px;
+            color: #a096aa;
+            font-size: 11px;
+        }
+
+        /* CONTENT SECTIONS */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .content-section {
+            min-width: 0;
+            padding: 24px;
+            border: 1px solid #ebe5f0;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 3px 12px rgba(59, 38, 77, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            color: #3b264d;
+            font-size: 18px;
+        }
+
+        .section-header p {
+            margin-top: 6px;
+            color: #897d93;
+            font-size: 12px;
+        }
+
+        .view-link {
+            flex-shrink: 0;
+            color: #76519a;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .view-link:hover {
+            text-decoration: underline;
+        }
+
+        /* TABLE */
+        .table-container {
+            width: 100%;
+            max-height: 320px;
+            overflow: auto;
+            border: 1px solid #eee8f3;
+            border-radius: 9px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 570px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 15px 14px;
+            background: #f7f4fa;
+            color: #654d7b;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-top: 1px solid #eee8f3;
+            color: #554761;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover td {
+            background: #fcfaff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .low {
+            background: #fff0d9;
+            color: #b87516;
+        }
+
+        .out {
+            background: #ffe1e1;
+            color: #c0392b;
+        }
+
+        .normal {
+            background: #e2f5e9;
+            color: #23834b;
+        }
+
+        .empty-message {
+            padding: 30px !important;
+            color: #94889e;
+            text-align: center;
+            white-space: normal;
+        }
+
+        /* SCROLLBAR */
+        .table-container::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: #b9a8c8;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #f5f3f8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1150px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 205px;
+                padding: 20px 12px;
+            }
+
+            .main-content {
+                width: calc(100% - 205px);
+                margin-left: 205px;
+                padding: 20px 15px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .profile {
+                flex: 1;
+            }
+
+            .welcome-section {
+                padding: 22px;
+            }
+
+            .content-section {
+                padding: 17px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .sidebar {
+                width: 160px;
+                padding: 18px 9px;
+            }
+
+            .brand {
+                justify-content: flex-start;
+                padding: 0 5px 20px;
+            }
+
+            .brand-logo {
+                width: 38px;
+                height: 38px;
+                font-size: 23px;
+            }
+
+            .brand h2 {
+                font-size: 15px;
+            }
+
+            .brand p {
+                font-size: 9px;
+            }
+
+            .nav-heading {
+                margin-top: 22px;
+            }
+
+            .nav-link {
+                justify-content: flex-start;
+                padding: 12px 10px;
+                font-size: 12px;
+            }
+
+            .main-content {
+                width: calc(100% - 160px);
+                margin-left: 160px;
+                padding: 18px 12px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .page-header p {
+                font-size: 12px;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .profile {
+                padding: 9px;
+            }
+
+            .profile-info strong {
+                max-width: 100px;
+            }
+
+            .top-logout-btn {
+                padding: 12px;
+                font-size: 11px;
+            }
+
+            .welcome-section h2 {
+                font-size: 19px;
+            }
+
+            .welcome-section p {
+                font-size: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-card h2 {
+                font-size: 25px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div>
+                <h2>FAZBEAR</h2>
+                <p>Inventory System</p>
+            </div>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="staff.html" class="nav-link active">
+                <span>Dashboard</span>
+            </a>
+
+            <a href="staff-product.html" class="nav-link">
+                <span>Products</span>
+            </a>
+
+            <a href="staff-stock.html" class="nav-link">
+                <span>Stock In</span>
+            </a>
+
+            <a href="staff-profile.html" class="nav-link">
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div>
+                <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                <h1>Staff Dashboard</h1>
+                <p>Monitor your business inventory and stock activities.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="staff-profile.html" class="profile">
+
+                    <div class="avatar" id="profileAvatar">
+                        S
+                        <img
+                            id="dashboardProfileImage"
+                            alt="Profile picture"
+                            style="display:none;"
+                        >
+                    </div>
+
+                    <div class="profile-info">
+                        <strong id="profileName">Staff User</strong>
+                        <span id="profileRole">Staff</span>
+                    </div>
+
+                </a>
+
+                <button type="button" class="top-logout-btn" id="logoutButton">
+                    Logout ↪
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <h2>
+                Welcome back, <span id="welcomeName">Staff</span>!
+            </h2>
+
+            <p>Here's an overview of your current inventory.</p>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <p>Total Products</p>
+                    <div class="icon">▦</div>
+                </div>
+                <h2 id="totalProducts">0</h2>
+                <span class="stat-note">Registered products</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <p>Total Stock</p>
+                    <div class="icon">▤</div>
+                </div>
+                <h2 id="totalStock">0</h2>
+                <span class="stat-note">Units in inventory</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <p>Low Stock</p>
+                    <div class="icon">!</div>
+                </div>
+                <h2 id="lowStock">0</h2>
+                <span class="stat-note">Products needing attention</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <p>Out of Stock</p>
+                    <div class="icon">×</div>
+                </div>
+                <h2 id="outOfStock">0</h2>
+                <span class="stat-note">Products unavailable</span>
+            </article>
+
+        </section>
+
+        <!-- TABLES -->
+        <div class="content-grid">
+
+            <!-- LOW STOCK -->
+            <section class="content-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Low Stock Products</h3>
+                        <p>Products that need inventory attention.</p>
+                    </div>
+
+                    <a href="staff-product.html" class="view-link">
+                        View Products →
+                    </a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Current Stock</th>
+                                <th>Minimum Stock</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lowStockTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading products...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- STOCK IN HISTORY -->
+            <section class="content-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Recent Stock-In History</h3>
+                        <p>Latest inventory replenishment records.</p>
+                    </div>
+
+                    <a href="staff-stock.html" class="view-link">
+                        View Stock In →
+                    </a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Quantity Added</th>
+                                <th>Supplier</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stockInTable">
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    No stock-in records available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    loadStaffInformation();
+    loadDashboard();
+    loadDashboardProfilePicture();
+    setupLogout();
+});
+
+function getStaffSession() {
+    try {
+        return JSON.parse(
+            sessionStorage.getItem("fricium_session") || "{}"
+        );
+    } catch (error) {
+        console.error("Session parsing error:", error);
+        return {};
+    }
+}
+
+function loadStaffInformation() {
+    const session = getStaffSession();
+
+    const name =
+        session.full_name ||
+        session.name ||
+        session.username ||
+        "Staff User";
+
+    const role = session.role || "Staff";
+
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("welcomeName").textContent = name;
+    document.getElementById("profileRole").textContent = role;
+
+    const initial = name.trim().charAt(0).toUpperCase() || "S";
+
+    setDashboardAvatarInitial(initial);
+}
+
+function setDashboardAvatarInitial(initial) {
+    const avatar = document.getElementById("profileAvatar");
+
+    if (!avatar) return;
+
+    const image = avatar.querySelector("img");
+
+    avatar.textContent = initial;
+
+    if (image) {
+        avatar.appendChild(image);
+    }
+}
+
+async function loadDashboardProfilePicture() {
+    try {
+        const response = await fetch("api/profile-picture.php", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: {
+                "Accept": "application/json"
+            },
+            cache: "no-store"
+        });
+
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            throw new Error(
+                responseText.trim()
+                    ? "Invalid JSON response from profile-picture.php."
+                    : "Empty response from profile-picture.php."
+            );
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to load profile picture."
+            );
+        }
+
+        displayDashboardProfilePicture(result.profile_image || "");
+
+    } catch (error) {
+        console.error("Dashboard profile picture error:", error);
+    }
+}
+
+function displayDashboardProfilePicture(imagePath) {
+    const image = document.getElementById("dashboardProfileImage");
+
+    if (!image) return;
+
+    if (imagePath) {
+        image.src = imagePath + "?t=" + Date.now();
+        image.style.display = "block";
+    } else {
+        image.removeAttribute("src");
+        image.style.display = "none";
+    }
+}
+
+async function loadDashboard() {
+    try {
+        const response = await fetch("api/product.php", {
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            throw new Error("Invalid response from product.php.");
+        }
+
+        if (!response.ok || result.success === false) {
+            throw new Error(
+                result.message || "Unable to load products."
+            );
+        }
+
+        const products = Array.isArray(result)
+            ? result
+            : (result.products || result.data || []);
+
+        let totalStock = 0;
+        let lowStockCount = 0;
+        let outOfStockCount = 0;
+
+        const lowStockProducts = [];
+
+        products.forEach(product => {
+            const stock = Number(product.stock_quantity || 0);
+            const minimum = Number(product.minimum_stock || 0);
+
+            totalStock += stock;
+
+            if (stock <= 0) {
+                outOfStockCount++;
+
+                lowStockProducts.push({
+                    ...product,
+                    status: "Out of Stock"
+                });
+
+            } else if (stock <= minimum) {
+                lowStockCount++;
+
+                lowStockProducts.push({
+                    ...product,
+                    status: "Low Stock"
+                });
+            }
+        });
+
+        document.getElementById("totalProducts").textContent =
+            products.length.toLocaleString();
+
+        document.getElementById("totalStock").textContent =
+            totalStock.toLocaleString();
+
+        document.getElementById("lowStock").textContent =
+            lowStockCount.toLocaleString();
+
+        document.getElementById("outOfStock").textContent =
+            outOfStockCount.toLocaleString();
+
+        renderLowStock(lowStockProducts);
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        document.getElementById("lowStockTable").innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-message">
+                    Unable to load products. Please refresh the page.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function renderLowStock(products) {
+    const table = document.getElementById("lowStockTable");
+
+    if (!table) return;
+
+    if (!products.length) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-message">
+                    No low-stock products found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    table.innerHTML = products.map(product => {
+        const stock = Number(product.stock_quantity || 0);
+        const minimum = Number(product.minimum_stock || 0);
+
+        const statusClass = stock <= 0 ? "out" : "low";
+
+        return `
+            <tr>
+                <td>${escapeHTML(product.product_name || "")}</td>
+                <td>${escapeHTML(product.category || "Uncategorized")}</td>
+                <td>${stock.toLocaleString()}</td>
+                <td>${minimum.toLocaleString()}</td>
+                <td>
+                    <span class="status ${statusClass}">
+                        ${stock <= 0 ? "Out of Stock" : "Low Stock"}
+                    </span>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+/* LOGOUT */
+function setupLogout() {
+    const logoutButton = document.getElementById("logoutButton");
+
+    if (!logoutButton) return;
+
+    logoutButton.addEventListener("click", async function () {
+        const confirmed = confirm("Are you sure you want to logout?");
+
+        if (!confirmed) return;
+
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Logging out...";
+
+        try {
+            await fetch("api/logout.php", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+
+        sessionStorage.removeItem("fricium_session");
+        window.location.href = "login.html";
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | FAZBEAR</title>
+
+    <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #30283a;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px 6%;
+    overflow-y: auto;
+    background: url("7169d73e-fcca-4024-a655-e4da630f6190.png")
+        center / cover no-repeat fixed;
+}
+
+.register-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 15px 0;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 20px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(48, 30, 65, 0.18);
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 7px;
+    border-radius: 10px;
+    background: #76519a;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    color: #39264e;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    margin-top: 4px;
+    color: #81778a;
+    font-size: 10px;
+}
+
+.form-heading {
+    margin-bottom: 13px;
+}
+
+.form-heading h2 {
+    color: #39264e;
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.form-heading p {
+    color: #81778a;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #51445e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #ded5e7;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #30283a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #76519a;
+    box-shadow: 0 0 0 3px rgba(118, 81, 154, 0.12);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 42px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: #81778a;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #76519a;
+}
+
+.toggle-password svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.message {
+    display: none;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.message.success {
+    display: block;
+    background: #e7f6ec;
+    color: #267548;
+}
+
+.message.error {
+    display: block;
+    background: #fdebe8;
+    color: #a04435;
+}
+
+.register-button {
+    width: 100%;
+    min-height: 38px;
+    margin-top: 2px;
+    border: none;
+    border-radius: 7px;
+    background: #76519a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background: #624080;
+}
+
+.register-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.login-link {
+    margin-top: 13px;
+    color: #81778a;
+    text-align: center;
+    font-size: 11px;
+}
+
+.login-link a {
+    color: #76519a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.footer-text {
+    margin-top: 12px;
+    color: #a49aab;
+    text-align: center;
+    font-size: 9px;
+}
+
+@media (max-width: 480px) {
+    body {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .register-container {
+        justify-content: center;
+    }
+
+    .register-card {
+        max-width: 360px;
+        padding: 18px 20px;
+    }
+}
+
+@media (max-height: 750px) {
+    .register-container {
+        min-height: auto;
+    }
+}
+
+@media (max-height: 650px) {
+    .register-card {
+        padding: 12px 22px;
+    }
+
+    .brand {
+        margin-bottom: 8px;
+    }
+
+    .brand-logo {
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    .brand h1 {
+        font-size: 20px;
+    }
+
+    .form-heading {
+        margin-bottom: 8px;
+    }
+
+    .form-group {
+        margin-bottom: 7px;
+    }
+
+    .form-group input {
+        height: 32px;
+    }
+
+    .login-link {
+        margin-top: 9px;
+    }
+
+    .footer-text {
+        margin-top: 8px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<main class="register-container">
+    <section class="register-card">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <h1>FAZBEAR</h1>
+            <p>Inventory Management System</p>
+        </div>
+
+        <div class="form-heading">
+            <h2>Create Account</h2>
+            <p>Create your business administrator account.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="businessName">Business Name</label>
+                <input
+                    type="text"
+                    id="businessName"
+                    placeholder="Enter your business name"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="businessId">Business ID / Login ID</label>
+                <input
+                    type="text"
+                    id="businessId"
+                    placeholder="Create a unique Login ID"
+                    autocomplete="username"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contactNumber">Phone Number</label>
+                <input
+                    type="tel"
+                    id="contactNumber"
+                    placeholder="Enter your contact number"
+                    autocomplete="tel"
+                    maxlength="20"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirmPassword"
+                        aria-label="Show confirm password"
+                        title="Show password"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p id="message" class="message" role="status"></p>
+
+            <button
+                type="submit"
+                id="registerButton"
+                class="register-button"
+            >
+                Submit Registration
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Log In</a>
+        </p>
+
+        <p class="footer-text">FAZBEAR Inventory System</p>
+
+    </section>
+</main>
+
+<script>
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const registerButton = document.getElementById("registerButton");
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", function() {
+        const input = document.getElementById(this.dataset.target);
+        const showing = input.type === "text";
+
+        input.type = showing ? "password" : "text";
+
+        this.innerHTML = showing
+            ? `<svg viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>`
+            : `<svg viewBox="0 0 24 24">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7s-3.5 7-10 7c-1.5 0-2.8-.4-4-1"/>
+              </svg>`;
+
+        this.setAttribute(
+            "aria-label",
+            showing ? "Show password" : "Hide password"
+        );
+
+        this.title = showing ? "Show password" : "Hide password";
+    });
+});
+
+registerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const businessName = document.getElementById("businessName").value.trim();
+    const businessId = document.getElementById("businessId").value.trim();
+    const contactNumber = document.getElementById("contactNumber").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("full_name", fullName);
+    formData.append("business_name", businessName);
+    formData.append("business_id", businessId);
+    formData.append("contact_number", contactNumber);
+    formData.append("password", password);
+    formData.append("confirm_password", confirmPassword);
+
+    registerButton.disabled = true;
+    registerButton.textContent = "Submitting Registration...";
+
+    try {
+        const response = await fetch("api/register.php", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Registration failed.");
+        }
+
+        showMessage(
+            result.message || "Registration successful.",
+            "success"
+        );
+
+        registerForm.reset();
+        registerButton.textContent = "Registration Submitted";
+
+    } catch (error) {
+        showMessage(
+            error.message || "Unable to connect to the server.",
+            "error"
+        );
+
+        registerButton.disabled = false;
+        registerButton.textContent = "Submit Registration";
+    }
+});
+</script>
+
+</body>
+</html>

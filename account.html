@@ -1,0 +1,1224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin.css">
+    <title>Employee Accounts | FAZBEAR Inventory Management System</title>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f3f8;
+    color: #333;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #3b264d;
+    font-size: 27px;
+}
+
+.page-header p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+/* PROFILE */
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    flex-shrink: 0;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #76519a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.profile-details h4 {
+    font-size: 13px;
+    color: #333;
+}
+
+.profile-details p {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    text-transform: capitalize;
+}
+
+.account-profile {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.account-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #76519a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.account-info h2 {
+    font-size: 19px;
+    color: #3b264d;
+    margin-bottom: 6px;
+}
+
+.account-info p {
+    font-size: 13px;
+    color: #888;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    min-width: 0;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: #f0e9f7;
+    color: #76519a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.stat-info {
+    min-width: 0;
+}
+
+.stat-info p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.stat-info h2 {
+    color: #3b264d;
+    font-size: 24px;
+}
+
+/* CONTENT SECTION */
+
+.content-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    min-width: 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    color: #3b264d;
+    font-size: 19px;
+}
+
+.section-header p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* BUTTONS */
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.primary-button,
+.secondary-button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.primary-button {
+    background: #76519a;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #5e3d80;
+}
+
+.secondary-button {
+    background: #f0eaf5;
+    color: #76519a;
+}
+
+.secondary-button:hover {
+    background: #e5d9ef;
+}
+
+/* TABLE CONTROLS */
+
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.search-box {
+    width: 300px;
+    max-width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #e5e0eb;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box input:focus {
+    border-color: #76519a;
+}
+
+.account-count {
+    color: #888;
+    font-size: 13px;
+}
+
+/* TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #f7f4fa;
+}
+
+th {
+    color: #76519a;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f0edf3;
+    font-size: 13px;
+    color: #555;
+}
+
+tbody tr:hover {
+    background: #fbf9fd;
+}
+
+.employee-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+    font-weight: bold;
+}
+
+.employee-avatar {
+    width: 34px;
+    height: 34px;
+    background: #eee5f6;
+    color: #76519a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ROLE BADGES */
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.role-staff {
+    background: #e9f2ff;
+    color: #3973b9;
+}
+
+.role-cashier {
+    background: #e6f6ed;
+    color: #27834d;
+}
+
+.role-admin {
+    background: #f0e9f7;
+    color: #76519a;
+}
+
+/* STATUS */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #e6f6ed;
+    color: #27834d;
+}
+
+/* ACTION BUTTONS */
+
+.action-button {
+    border: none;
+    background: #fff0f0;
+    color: #d34b4b;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: #fbdada;
+}
+
+.reset-button {
+    border: none;
+    background: #f0e9f7;
+    color: #76519a;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.reset-button:hover {
+    background: #e3d5f0;
+}
+
+/* TABLE MESSAGES */
+
+.empty-message,
+.loading-message {
+    text-align: center;
+    padding: 35px 15px;
+    color: #999;
+    font-size: 13px;
+}
+
+.error-message {
+    color: #d34b4b;
+}
+
+/* PASSWORD MODAL */
+
+.password-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.password-modal.show {
+    display: flex;
+}
+
+.password-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.password-modal-content h2 {
+    color: #3b264d;
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.password-modal-content p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.password-modal-content label {
+    display: block;
+    margin: 14px 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.password-modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.password-modal-content input:focus {
+    border-color: #76519a;
+}
+
+.password-modal-message {
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 16px;
+    color: #d32f2f;
+}
+
+.password-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.password-modal-actions button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.password-cancel {
+    background: #eee;
+    color: #333;
+}
+
+.password-submit {
+    background: #76519a;
+    color: white;
+}
+
+.password-submit:hover {
+    background: #5e3d80;
+}
+
+.password-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        margin-left: 210px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 550px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .profile-info {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .account-profile {
+        padding: 17px;
+    }
+
+    .content-section {
+        padding: 17px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions a,
+    .header-actions button {
+        flex: 1;
+    }
+
+    .table-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .password-modal-content {
+        padding: 22px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+
+    <div class="sidebar-header">
+        <h2>FAZBEAR</h2>
+        <p>Inventory Management</p>
+    </div>
+
+    <nav class="navigation">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="cashier-history.html" class="nav-link">Cashier History</a>
+        <a href="account.html" class="nav-link active">Employee Accounts</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="stock-in.html" class="nav-link">Stock In</a>
+        <a href="business-setup.html" class="nav-link">Business Setup</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button type="button" id="logoutBtn" class="logout-btn">
+            Log Out
+        </button>
+    </div>
+
+</aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Employee Accounts</h1>
+                <p>Manage your staff and cashier accounts.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <p>Total Employees</p>
+                    <h2 id="totalEmployees">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🧑‍💼</div>
+                <div class="stat-info">
+                    <p>Staff Accounts</p>
+                    <h2 id="totalStaff">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💳</div>
+                <div class="stat-info">
+                    <p>Cashier Accounts</p>
+                    <h2 id="totalCashiers">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Employee Account List</h2>
+                    <p>View and manage registered staff and cashier accounts.</p>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" class="secondary-button" id="refreshButton">
+                        ↻ Refresh
+                    </button>
+
+                    <a href="account-register.html" class="primary-button">
+                        + Add Account
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-controls">
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="accountSearch"
+                        placeholder="Search employee name, business ID, or role..."
+                    >
+                </div>
+
+                <p class="account-count">
+                    Showing <strong id="accountCount">0</strong> accounts
+                </p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Employee Name</th>
+                            <th>Business ID</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="accountsTableBody">
+                        <tr>
+                            <td colspan="6" class="loading-message">
+                                Loading employee accounts...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- PASSWORD RESET MODAL -->
+
+<div class="password-modal" id="passwordModal" aria-hidden="true">
+
+    <div class="password-modal-content" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+
+        <h2 id="passwordModalTitle">Reset Password</h2>
+
+        <p id="passwordModalDescription">
+            Enter a new password for this employee account.
+        </p>
+
+        <form id="passwordResetForm">
+
+            <label for="newPassword">New Password</label>
+
+            <input
+                type="password"
+                id="newPassword"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Enter new password"
+                required
+            >
+
+            <label for="confirmPassword">Confirm Password</label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Confirm new password"
+                required
+            >
+
+            <div
+                class="password-modal-message"
+                id="passwordMessage"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <div class="password-modal-actions">
+
+                <button
+                    type="button"
+                    class="password-cancel"
+                    id="cancelPasswordReset"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="password-submit"
+                    id="submitPasswordReset"
+                >
+                    Update Password
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="auth-guard.js"></script>
+<script src="auth.js"></script>
+
+<script>
+/* EMPLOYEE ACCOUNTS */
+
+const USERS_API = "api/users.php";
+
+let accounts = [];
+let selectedAccountId = null;
+
+const tableBody = document.getElementById("accountsTableBody");
+const searchInput = document.getElementById("accountSearch");
+
+const passwordModal = document.getElementById("passwordModal");
+const passwordForm = document.getElementById("passwordResetForm");
+const newPasswordInput = document.getElementById("newPassword");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+const passwordMessage = document.getElementById("passwordMessage");
+const submitPasswordButton = document.getElementById("submitPasswordReset");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+function getInitials(name) {
+    const parts = String(name || "User").trim().split(/\s+/);
+
+    if (parts.length > 1) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    return parts[0].substring(0, 2).toUpperCase();
+}
+
+async function loadAccounts() {
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="6" class="loading-message">
+                Loading employee accounts...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch(USERS_API, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to load employee accounts."
+            );
+        }
+
+        accounts = (result.users || []).filter(user =>
+            String(user.role || "").toLowerCase() !== "admin"
+        );
+
+        updateStatistics();
+        renderAccounts();
+
+    } catch (error) {
+        console.error("Account loading error:", error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message error-message">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("accountCount").textContent = "0";
+    }
+}
+
+function updateStatistics() {
+    const staffCount = accounts.filter(user =>
+        String(user.role || "").toLowerCase() === "staff"
+    ).length;
+
+    const cashierCount = accounts.filter(user =>
+        String(user.role || "").toLowerCase() === "cashier"
+    ).length;
+
+    document.getElementById("totalEmployees").textContent = accounts.length;
+    document.getElementById("totalStaff").textContent = staffCount;
+    document.getElementById("totalCashiers").textContent = cashierCount;
+}
+
+function renderAccounts() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+
+    const filteredAccounts = accounts.filter(user => {
+        const name = String(user.full_name || "").toLowerCase();
+        const businessId = String(user.login_id || "").toLowerCase();
+        const role = String(user.role || "").toLowerCase();
+
+        return (
+            name.includes(searchTerm) ||
+            businessId.includes(searchTerm) ||
+            role.includes(searchTerm)
+        );
+    });
+
+    document.getElementById("accountCount").textContent =
+        filteredAccounts.length;
+
+    if (filteredAccounts.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    No employee accounts found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tableBody.innerHTML = filteredAccounts.map((user, index) => {
+        const name = user.full_name || "Unnamed Employee";
+        const businessId = user.login_id || "N/A";
+        const role = String(user.role || "staff").toLowerCase();
+        const userId = Number(user.id);
+
+        const roleClass = role === "cashier"
+            ? "role-cashier"
+            : role === "admin"
+                ? "role-admin"
+                : "role-staff";
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+
+                <td>
+                    <div class="employee-name">
+                        <div class="employee-avatar">
+                            ${escapeHTML(getInitials(name))}
+                        </div>
+                        <span>${escapeHTML(name)}</span>
+                    </div>
+                </td>
+
+                <td>${escapeHTML(businessId)}</td>
+
+                <td>
+                    <span class="role-badge ${roleClass}">
+                        ${escapeHTML(role)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="status-badge">Active</span>
+                </td>
+
+                <td>
+                    <button
+                        type="button"
+                        class="reset-button"
+                        data-reset-id="${userId}"
+                    >
+                        Reset Password
+                    </button>
+
+                    <button
+                        type="button"
+                        class="action-button"
+                        data-deactivate-id="${userId}"
+                    >
+                        Deactivate
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function resetAccountPassword(userId) {
+    const selectedUser = accounts.find(user =>
+        Number(user.id) === Number(userId)
+    );
+
+    if (!selectedUser) {
+        console.error("Employee account not found:", userId);
+        return;
+    }
+
+    selectedAccountId = Number(userId);
+
+    passwordForm.reset();
+    passwordMessage.textContent = "";
+    passwordMessage.style.color = "#d32f2f";
+
+    document.getElementById("passwordModalDescription").textContent =
+        "Reset password for " + selectedUser.full_name;
+
+    passwordModal.classList.add("show");
+    passwordModal.setAttribute("aria-hidden", "false");
+
+    newPasswordInput.focus();
+}
+
+function closePasswordModal() {
+    passwordModal.classList.remove("show");
+    passwordModal.setAttribute("aria-hidden", "true");
+
+    passwordForm.reset();
+    passwordMessage.textContent = "";
+
+    selectedAccountId = null;
+
+    submitPasswordButton.disabled = false;
+    submitPasswordButton.textContent = "Update Password";
+}
+
+async function updateEmployeePassword(event) {
+    event.preventDefault();
+
+    const newPassword = newPasswordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+
+    passwordMessage.style.color = "#d32f2f";
+    passwordMessage.textContent = "";
+
+    if (!selectedAccountId) {
+        passwordMessage.textContent = "No employee account selected.";
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        passwordMessage.textContent =
+            "Password must contain at least 8 characters.";
+        newPasswordInput.focus();
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        passwordMessage.textContent = "Passwords do not match.";
+        confirmPasswordInput.focus();
+        return;
+    }
+
+    submitPasswordButton.disabled = true;
+    submitPasswordButton.textContent = "Updating...";
+
+    try {
+        const response = await fetch(USERS_API, {
+            method: "PUT",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                id: selectedAccountId,
+                new_password: newPassword,
+                confirm_password: confirmPassword
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to reset employee password."
+            );
+        }
+
+        passwordMessage.style.color = "#27834d";
+        passwordMessage.textContent = "Password updated successfully.";
+
+        submitPasswordButton.textContent = "Updated";
+
+        window.setTimeout(function() {
+            closePasswordModal();
+        }, 1200);
+
+    } catch (error) {
+        console.error("Reset password error:", error);
+
+        passwordMessage.style.color = "#d32f2f";
+        passwordMessage.textContent =
+            error.message || "Something went wrong.";
+
+        submitPasswordButton.disabled = false;
+        submitPasswordButton.textContent = "Update Password";
+    }
+}
+
+async function deactivateAccount(userId) {
+    const selectedUser = accounts.find(user =>
+        Number(user.id) === Number(userId)
+    );
+
+    if (!selectedUser) {
+        alert("Account not found.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to deactivate " +
+        selectedUser.full_name + "?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(USERS_API, {
+            method: "DELETE",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                id: userId
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to deactivate account."
+            );
+        }
+
+        alert("Employee account deactivated successfully.");
+
+        await loadAccounts();
+
+    } catch (error) {
+        console.error("Deactivate account error:", error);
+        alert(error.message);
+    }
+}
+
+/* TABLE ACTIONS */
+
+tableBody.addEventListener("click", function(event) {
+    const resetButton = event.target.closest(".reset-button");
+
+    if (resetButton) {
+        resetAccountPassword(Number(resetButton.dataset.resetId));
+        return;
+    }
+
+    const deactivateButton = event.target.closest(".action-button");
+
+    if (deactivateButton) {
+        deactivateAccount(Number(deactivateButton.dataset.deactivateId));
+    }
+});
+
+/* PASSWORD RESET EVENTS */
+
+passwordForm.addEventListener("submit", updateEmployeePassword);
+
+document.getElementById("cancelPasswordReset").addEventListener(
+    "click",
+    closePasswordModal
+);
+
+passwordModal.addEventListener("click", function(event) {
+    if (event.target === passwordModal) {
+        closePasswordModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (
+        event.key === "Escape" &&
+        passwordModal.classList.contains("show")
+    ) {
+        closePasswordModal();
+    }
+});
+
+/* SEARCH AND REFRESH */
+
+searchInput.addEventListener("input", renderAccounts);
+
+document.getElementById("refreshButton").addEventListener(
+    "click",
+    loadAccounts
+);
+
+/* INITIAL LOAD */
+
+loadAccounts();
+</script>
+
+</body>
+</html>

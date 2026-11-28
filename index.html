@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAZBEAR Inventory Management System</title>
+<link rel="stylesheet" href="admin.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f3f8;
+    color: #333;
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #76519a;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar-header h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.sidebar-header p {
+    font-size: 12px;
+    color: #e5d9ef;
+}
+
+#profileAvatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#profileAvatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+.page-header p {
+    margin-top: 7px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* ACCOUNT PROFILE */
+
+.account-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 9px 14px;
+    min-width: 180px;
+}
+
+.account-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    background: #76519a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    overflow: hidden;
+}
+
+.account-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.account-info strong {
+    color: #333;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.account-info span {
+    color: #777;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+.welcome-section h2 {
+    color: #76519a;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 23px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-info p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-info h2 {
+    color: #76519a;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* CONTENT SECTIONS */
+
+.content-section {
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 23px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* TABLES */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f5f1f8;
+}
+
+th,
+td {
+    padding: 15px 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    color: #555;
+    font-weight: bold;
+}
+
+td {
+    color: #444;
+}
+
+tbody tr:hover {
+    background: #faf8fc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody td[colspan] {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+}
+
+/* ANALYTICS GRID */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.analytics-card {
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 23px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+.analytics-card h2,
+.purchase-section h2 {
+    color: #333;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.analytics-description {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* CHART HEADER */
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.chart-header h2 {
+    color: #333;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.chart-header p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.chart-header select {
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: white;
+    color: #444;
+    font-size: 13px;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+/* REVENUE CHART */
+
+.revenue-chart-container {
+    width: 100%;
+    height: 330px;
+    min-height: 330px;
+    overflow: hidden;
+}
+
+.revenue-infographic {
+    width: 100%;
+}
+
+.revenue-infographic-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.revenue-metric {
+    min-width: 0;
+    padding: 12px;
+    background: #faf8fc;
+    border: 1px solid #eee7f4;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.metric-label {
+    color: #777;
+    font-size: 11px;
+}
+
+.revenue-metric strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.revenue-value {
+    color: #76519a;
+}
+
+.cost-value {
+    color: #b49acb;
+}
+
+.profit-value {
+    color: #26845b;
+}
+
+.loss-value {
+    color: #dc3545;
+}
+
+.metric-caption {
+    color: #999;
+    font-size: 10px;
+}
+
+.revenue-infographic-legend {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 5px;
+    color: #777;
+    font-size: 11px;
+}
+
+.revenue-infographic-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.revenue-infographic-legend i {
+    display: inline-block;
+    width: 19px;
+    height: 3px;
+    border-radius: 5px;
+}
+
+.revenue-legend-line {
+    background: #76519a;
+}
+
+.cost-legend-line {
+    background: #c8b4dc;
+}
+
+.revenue-infographic-chart {
+    width: 100%;
+    height: 205px;
+    overflow: hidden;
+}
+
+.revenue-infographic-chart svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* CATEGORY CHART */
+
+.category-chart {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(150px, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    min-height: 240px;
+}
+
+.category-pie-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category-pie {
+    width: 190px;
+    height: 190px;
+    max-width: 100%;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category-pie-center {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.category-pie-center span {
+    color: #888;
+    font-size: 11px;
+}
+
+.category-pie-center strong {
+    color: #76519a;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.category-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.category-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.category-legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.category-legend-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.category-legend-details span {
+    color: #555;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.category-legend-details strong {
+    color: #76519a;
+    font-size: 12px;
+}
+
+/* DASHBOARD ANALYTICS */
+
+.dashboard-analytics-section {
+    margin-bottom: 25px;
+}
+
+.dashboard-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.dashboard-analytics-grid .analytics-card {
+    min-width: 0;
+    height: 100%;
+}
+
+.dashboard-analytics-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+/* ANALYTICS TABLE */
+
+.analytics-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+.analytics-table thead {
+    background: #f5f1f8;
+}
+
+.analytics-table th,
+.analytics-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.analytics-table th {
+    color: #555;
+    font-weight: bold;
+}
+
+.analytics-table td {
+    color: #444;
+}
+
+.analytics-table tbody tr:hover {
+    background: #faf8fc;
+}
+
+.analytics-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.analytics-table tbody td[colspan] {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+}
+
+.analytics-rank {
+    display: inline-flex;
+    width: 25px;
+    height: 25px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0e8f7;
+    color: #76519a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.analytics-revenue {
+    color: #26845b !important;
+    font-weight: bold;
+}
+
+.analytics-section-note {
+    color: #888;
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.analytics-empty {
+    width: 100%;
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* PURCHASE SECTION */
+
+.purchase-section {
+    margin-bottom: 25px;
+}
+
+.purchase-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 18px 0 22px;
+}
+
+.purchase-stat {
+    background: #faf8fc;
+    border: 1px solid #eee7f4;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.purchase-stat p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.purchase-stat strong {
+    color: #76519a;
+    font-size: 23px;
+}
+
+.purchase-note {
+    margin-top: 13px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* LOW STOCK STATUS */
+
+.status.low-stock {
+    display: inline-block;
+    background: #fff0f0;
+    color: #dc3545;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .analytics-grid,
+    .dashboard-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-analytics-grid .full-width {
+        grid-column: auto;
+    }
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .sidebar-header {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .stats-grid,
+    .purchase-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .category-chart {
+        grid-template-columns: 1fr;
+    }
+
+    .category-pie {
+        width: 175px;
+        height: 175px;
+    }
+
+    .revenue-chart-container {
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .revenue-infographic-summary {
+        gap: 6px;
+    }
+
+    .revenue-metric {
+        padding: 9px 7px;
+    }
+
+    .revenue-metric strong {
+        font-size: 12px;
+    }
+
+    .metric-label,
+    .metric-caption {
+        font-size: 9px;
+    }
+
+    .revenue-infographic-chart {
+        height: 210px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>FAZBEAR</h2>
+            <p>Inventory Management</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link active">Dashboard</a>
+            <a href="cashier-history.html" class="nav-link">Cashier History</a>
+            <a href="account.html" class="nav-link">Employee Accounts</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="stock-in.html" class="nav-link">Stock In</a>
+            <a href="business-setup.html" class="nav-link">Business Setup</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Log Out
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Monitor your business inventory and sales.</p>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2 id="dashboardBusinessName">Welcome to FAZBEAR</h2>
+            <p id="dashboardBusinessDescription">
+                Manage your products, monitor stock levels,
+                and track your business activities.
+            </p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Stock Quantity</p>
+                    <h2 id="totalStock">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Low Stock Items</p>
+                    <h2 id="lowStockItems">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Inventory Value</p>
+                    <h2 id="inventoryValue">₱0.00</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h2>Revenue vs. Costs</h2>
+                        <p id="revenueCostDescription">
+                            Compare daily sales revenue and estimated product costs.
+                        </p>
+                    </div>
+
+                    <select id="revenueDateFilter">
+                        <option value="today">Today</option>
+                        <option value="yesterday">Yesterday</option>
+                        <option value="7days" selected>Last 7 Days</option>
+                        <option value="30days">Last 30 Days</option>
+                        <option value="thisMonth">This Month</option>
+                        <option value="lastMonth">Last Month</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+
+                <div id="revenueCostChart" class="revenue-chart-container">
+                    <div class="analytics-empty">
+                        Loading sales analytics...
+                    </div>
+                </div>
+
+                <p class="purchase-note">
+                    Estimated costs use the current product cost price
+                    and may differ from historical costs.
+                </p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h2>Sales by Category</h2>
+
+                <p class="analytics-description">
+                    Revenue generated by each product category
+                    based on recorded transactions.
+                </p>
+
+                <div id="categoryChart" class="category-chart">
+                    <div class="analytics-empty">
+                        Loading category data...
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-analytics-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Sales Performance Analytics</h2>
+                    <p>
+                        Monitor your best-selling products, daily sales,
+                        and cashier performance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="dashboard-analytics-grid">
+
+                <div class="analytics-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Best-Selling Products</h2>
+                            <p>Products ranked by total units sold.</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-table-container">
+                        <table class="analytics-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Units Sold</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bestSellingTableBody">
+                                <tr>
+                                    <td colspan="5">
+                                        Loading best-selling products...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="analytics-section-note">
+                        Based on recorded product sales transactions.
+                    </p>
+
+                    <div class="account-profile">
+                        <div class="account-avatar" id="profileAvatar">A</div>
+
+                        <div class="account-info">
+                            <strong id="profileName">Loading...</strong>
+                            <span id="profileRole">Account</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Cashier Performance</h2>
+                            <p>Sales performance by cashier.</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-table-container">
+                        <table class="analytics-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Cashier</th>
+                                    <th>Transactions</th>
+                                    <th>Units Sold</th>
+                                    <th>Total Sales</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cashierPerformanceTableBody">
+                                <tr>
+                                    <td colspan="5">
+                                        Loading cashier performance...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="analytics-section-note">
+                        Shows sales totals grouped by cashier account.
+                    </p>
+
+                </div>
+
+                <div class="analytics-card full-width">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Daily Sales Performance</h2>
+                            <p>
+                                Overview of daily transactions and revenue.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-table-container">
+                        <table class="analytics-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Transactions</th>
+                                    <th>Units Sold</th>
+                                    <th>Total Revenue</th>
+                                    <th>Average Transaction</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dailySalesTableBody">
+                                <tr>
+                                    <td colspan="5">
+                                        Loading daily sales...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="analytics-section-note">
+                        Daily figures are arranged from the latest sales date.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="content-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Low Stock Products</h2>
+                    <p>Products that need restocking.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Current Stock</th>
+                            <th>Minimum Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lowStockTableBody">
+                        <tr>
+                            <td colspan="5">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (!logoutBtn) {
+        return;
+    }
+
+    logoutBtn.addEventListener("click", function (event) {
+        const confirmLogout = window.confirm(
+            "Are you sure you want to log out of FAZBEAR?"
+        );
+
+        if (!confirmLogout) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }, true);
+});
+</script>
+
+<script src="auth.js" defer></script>
+
+</body>
+</html>

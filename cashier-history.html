@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cashier History | FAZBEAR</title>
+
+<link rel="stylesheet" href="admin.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f3f8;
+    color: #333;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+.page-header p {
+    margin-top: 7px;
+    color: #777;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 23px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #76519a;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.history-card {
+    background: white;
+    border: 1px solid #e8e1ee;
+    border-radius: 10px;
+    padding: 23px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+}
+
+.history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.history-top h2 {
+    color: #333;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.history-top p {
+    color: #777;
+    font-size: 13px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filters input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #444;
+    font-size: 13px;
+}
+
+.filters input:focus {
+    border-color: #76519a;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: #f5f1f8;
+}
+
+th, td {
+    padding: 15px 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    color: #555;
+    font-weight: bold;
+}
+
+td {
+    color: #444;
+}
+
+tbody tr:hover {
+    background: #faf8fc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.message {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+.view-btn,
+.download-btn {
+    color: white;
+    border: 1px solid #76519a;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.view-btn {
+    background: #76519a;
+}
+
+.view-btn:hover {
+    background: #624080;
+}
+
+.download-btn {
+    background: #27845a;
+    border-color: #27845a;
+}
+
+.download-btn:hover {
+    background: #206d49;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: #333;
+    font-size: 20px;
+}
+
+.close-btn {
+    background: #f5f1f8;
+    border: none;
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    color: #76519a;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.receipt {
+    border: 1px dashed #bbb;
+    padding: 20px;
+    color: #333;
+    background: white;
+}
+
+.receipt h2,
+.receipt p {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.receipt-line span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.receipt hr {
+    border: none;
+    border-top: 1px dashed #aaa;
+    margin: 12px 0;
+}
+
+.receipt-total {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.receipt-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: #76519a;
+}
+
+.pdf-btn {
+    background: #27845a;
+}
+
+@media (max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .history-card {
+        padding: 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    .filters input {
+        width: 100%;
+    }
+
+    .receipt-actions {
+        flex-direction: column;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #receiptContent,
+    #receiptContent * {
+        visibility: visible;
+    }
+
+    #receiptContent {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+    }
+
+    .modal-header,
+    .receipt-actions {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>FAZBEAR</h2>
+            <p>Inventory Management</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="cashier-history.html" class="nav-link active">Cashier History</a>
+            <a href="account.html" class="nav-link">Employee Accounts</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="stock-in.html" class="nav-link">Stock In</a>
+            <a href="business-setup.html" class="nav-link">Business Setup</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Cashier History</h1>
+                <p>View completed sales and download cashier receipts.</p>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Transactions</p>
+                <h2 id="totalTransactions">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Sales</p>
+                <h2 id="totalSales">₱0.00</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Today's Transactions</p>
+                <h2 id="todayTransactions">0</h2>
+            </div>
+        </section>
+
+        <section class="history-card">
+            <div class="history-top">
+                <div>
+                    <h2>Transaction Records</h2>
+                    <p>Review completed transactions and download receipts.</p>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search receipt or cashier..."
+                    >
+
+                    <input type="date" id="dateFilter">
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Receipt ID</th>
+                            <th>Date / Time</th>
+                            <th>Cashier</th>
+                            <th>Payment Method</th>
+                            <th>Total Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="6" class="message">
+                                Loading transactions...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="modal" id="receiptModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Sales Receipt</h2>
+            <button class="close-btn" id="closeReceiptBtn">×</button>
+        </div>
+
+        <div class="receipt" id="receiptContent">
+            <h2>FAZBEAR</h2>
+            <p>Sales Receipt</p>
+            <hr>
+
+            <div id="receiptDetails"></div>
+
+            <hr>
+
+            <div id="receiptItems"></div>
+
+            <hr>
+
+            <div id="receiptTotals"></div>
+
+            <p style="margin-top:20px;">
+                Thank you for your purchase!
+            </p>
+        </div>
+
+        <div class="receipt-actions">
+            <button class="print-btn" id="printReceiptBtn">
+                Print Receipt
+            </button>
+
+            <button class="pdf-btn" id="downloadReceiptBtn">
+                Download PDF
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="auth-guard.js"></script>
+
+<script>
+let transactions = [];
+let filteredTransactions = [];
+let currentReceiptTransaction = null;
+
+const peso = value =>
+    "₱" + Number(value || 0).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// GET TRANSACTION DATE
+function getDate(transaction) {
+    const dateValue =
+        transaction.sale_date ||
+        transaction.created_at ||
+        transaction.transaction_date ||
+        transaction.date ||
+        null;
+
+    if (!dateValue) {
+        return "N/A";
+    }
+
+    const date = new Date(
+        String(dateValue).replace(" ", "T")
+    );
+
+    if (isNaN(date.getTime())) {
+        return dateValue;
+    }
+
+    return date.toLocaleString("en-PH", {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    });
+}
+
+// GET RAW DATE FOR FILTERING
+function getRawDate(transaction) {
+    return String(
+        transaction.sale_date ||
+        transaction.created_at ||
+        transaction.transaction_date ||
+        transaction.date ||
+        ""
+    );
+}
+
+function getTotal(transaction) {
+    return transaction.total_amount ?? transaction.total ?? 0;
+}
+
+function getReceiptId(transaction) {
+    return transaction.id ?? transaction.sale_id ?? "";
+}
+
+function getCashier(transaction) {
+    return transaction.cashier_name ||
+        transaction.cashier ||
+        transaction.username ||
+        "Cashier";
+}
+
+async function loadTransactions() {
+    const table = document.getElementById("historyTable");
+
+    try {
+        const response = await fetch("api/transactions.php", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error("Invalid response from transactions API.");
+        }
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Unable to load transactions.");
+        }
+
+        transactions = Array.isArray(data)
+            ? data
+            : (data.transactions || data.data || []);
+
+        if (!Array.isArray(transactions)) {
+            throw new Error("Invalid transaction data.");
+        }
+
+        updateStats();
+        renderTransactions();
+
+    } catch (error) {
+        console.error("Transaction loading error:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="message">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function updateStats() {
+    const total = transactions.reduce(
+        (sum, transaction) =>
+            sum + Number(getTotal(transaction)),
+        0
+    );
+
+    const today = new Date().toLocaleDateString("en-CA");
+
+    const todayCount = transactions.filter(transaction => {
+        const date = getRawDate(transaction);
+        return date && date.substring(0, 10) === today;
+    }).length;
+
+    document.getElementById("totalTransactions").textContent =
+        transactions.length;
+
+    document.getElementById("totalSales").textContent =
+        peso(total);
+
+    document.getElementById("todayTransactions").textContent =
+        todayCount;
+}
+
+function renderTransactions() {
+    const table = document.getElementById("historyTable");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const selectedDate = document.getElementById("dateFilter").value;
+
+    filteredTransactions = transactions.filter(transaction => {
+        const receipt = String(getReceiptId(transaction)).toLowerCase();
+        const cashier = String(getCashier(transaction)).toLowerCase();
+        const rawDate = getRawDate(transaction);
+
+        const matchesSearch =
+            receipt.includes(search) || cashier.includes(search);
+
+        const matchesDate =
+            !selectedDate || rawDate.substring(0, 10) === selectedDate;
+
+        return matchesSearch && matchesDate;
+    });
+
+    if (filteredTransactions.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="message">
+                    No transactions found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    table.innerHTML = filteredTransactions.map((transaction, index) => `
+        <tr>
+            <td>#${escapeHTML(getReceiptId(transaction))}</td>
+            <td>${escapeHTML(getDate(transaction))}</td>
+            <td>${escapeHTML(getCashier(transaction))}</td>
+            <td>${escapeHTML(transaction.payment_method || "Cash")}</td>
+            <td>${peso(getTotal(transaction))}</td>
+            <td>
+                <button class="view-btn" data-index="${index}">
+                    View Receipt
+                </button>
+            </td>
+        </tr>
+    `).join("");
+
+    table.querySelectorAll(".view-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            viewReceipt(Number(button.dataset.index));
+        });
+    });
+}
+
+function viewReceipt(index) {
+    const transaction = filteredTransactions[index];
+
+    if (!transaction) return;
+
+    currentReceiptTransaction = transaction;
+
+    const items = transaction.items || transaction.sale_items || [];
+
+    document.getElementById("receiptDetails").innerHTML = `
+        <div class="receipt-line">
+            <span>Receipt No.</span>
+            <span>#${escapeHTML(getReceiptId(transaction))}</span>
+        </div>
+
+        <div class="receipt-line">
+            <span>Date</span>
+            <span>${escapeHTML(getDate(transaction))}</span>
+        </div>
+
+        <div class="receipt-line">
+            <span>Cashier</span>
+            <span>${escapeHTML(getCashier(transaction))}</span>
+        </div>
+
+        <div class="receipt-line">
+            <span>Payment</span>
+            <span>${escapeHTML(transaction.payment_method || "Cash")}</span>
+        </div>
+    `;
+
+    document.getElementById("receiptItems").innerHTML =
+        items.length
+            ? items.map(item => {
+                const quantity = Number(item.quantity || 0);
+
+                const subtotal = item.subtotal ??
+                    item.total ??
+                    Number(item.unit_price || item.price || 0) * quantity;
+
+                return `
+                    <div class="receipt-line">
+                        <span>
+                            ${escapeHTML(item.product_name || item.name || "Product")}
+                            × ${quantity}
+                        </span>
+                        <span>${peso(subtotal)}</span>
+                    </div>
+                `;
+            }).join("")
+            : "<p>Item details are not available.</p>";
+
+    document.getElementById("receiptTotals").innerHTML = `
+        <div class="receipt-line receipt-total">
+            <span>Total</span>
+            <span>${peso(getTotal(transaction))}</span>
+        </div>
+
+        <div class="receipt-line">
+            <span>Amount Paid</span>
+            <span>${peso(transaction.payment_amount)}</span>
+        </div>
+
+        <div class="receipt-line">
+            <span>Change</span>
+            <span>${peso(transaction.change_amount)}</span>
+        </div>
+    `;
+
+    document.getElementById("receiptModal").style.display = "flex";
+}
+
+function downloadReceiptPDF() {
+    const transaction = currentReceiptTransaction;
+
+    if (!transaction) {
+        alert("Please select a transaction first.");
+        return;
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("PDF library not found. Check jspdf.umd.min.js.");
+        return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 15;
+    let y = 20;
+
+    const items = transaction.items || transaction.sale_items || [];
+
+    function checkPageSpace(height = 10) {
+        if (y + height > 275) {
+            doc.addPage();
+            y = 20;
+        }
+    }
+
+    function addLine(label, value) {
+        checkPageSpace(8);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+
+        doc.text(String(label), margin, y);
+        doc.text(String(value), pageWidth - margin, y, {
+            align: "right"
+        });
+
+        y += 7;
+    }
+
+    function addSeparator() {
+        checkPageSpace(12);
+        doc.setDrawColor(170);
+        doc.setLineDashPattern([1, 1], 0);
+        doc.line(margin, y, pageWidth - margin, y);
+        doc.setLineDashPattern([], 0);
+        y += 9;
+    }
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(21);
+    doc.text("FAZBEAR", pageWidth / 2, y, {
+        align: "center"
+    });
+
+    y += 8;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.text("SALES RECEIPT", pageWidth / 2, y, {
+        align: "center"
+    });
+
+    y += 12;
+    addSeparator();
+
+    addLine("Receipt No.", "#" + getReceiptId(transaction));
+    addLine("Date", getDate(transaction));
+    addLine("Cashier", getCashier(transaction));
+    addLine("Payment Method", transaction.payment_method || "Cash");
+
+    addSeparator();
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("ITEMS", margin, y);
+    y += 9;
+
+    if (items.length > 0) {
+        items.forEach(item => {
+            const quantity = Number(item.quantity || 0);
+
+            const subtotal = item.subtotal ??
+                item.total ??
+                Number(item.unit_price || item.price || 0) * quantity;
+
+            const name = String(
+                item.product_name || item.name || "Product"
+            );
+
+            const itemLines = doc.splitTextToSize(
+                `${name} x ${quantity}`,
+                110
+            );
+
+            const lineHeight = itemLines.length * 5;
+            checkPageSpace(lineHeight + 5);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+
+            doc.text(itemLines, margin, y);
+
+            doc.text(
+                peso(subtotal),
+                pageWidth - margin,
+                y,
+                { align: "right" }
+            );
+
+            y += lineHeight + 4;
+        });
+    } else {
+        doc.setFont("helvetica", "normal");
+        doc.text("Item details are not available.", margin, y);
+        y += 8;
+    }
+
+    addSeparator();
+
+    addLine("Total Amount", peso(getTotal(transaction)));
+    addLine("Amount Paid", peso(transaction.payment_amount));
+    addLine("Change", peso(transaction.change_amount));
+
+    y += 12;
+    checkPageSpace(10);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+
+    doc.text(
+        "Thank you for your purchase!",
+        pageWidth / 2,
+        y,
+        { align: "center" }
+    );
+
+    const receiptNumber = String(getReceiptId(transaction))
+        .replace(/[^a-zA-Z0-9_-]/g, "_");
+
+    doc.save(`FAZBEAR-Receipt-${receiptNumber}.pdf`);
+}
+
+function closeReceipt() {
+    document.getElementById("receiptModal").style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadTransactions();
+
+    document.getElementById("searchInput")
+        .addEventListener("input", renderTransactions);
+
+    document.getElementById("dateFilter")
+        .addEventListener("change", renderTransactions);
+
+    document.getElementById("closeReceiptBtn")
+        .addEventListener("click", closeReceipt);
+
+    document.getElementById("printReceiptBtn")
+        .addEventListener("click", () => window.print());
+
+    document.getElementById("downloadReceiptBtn")
+        .addEventListener("click", downloadReceiptPDF);
+
+    document.getElementById("receiptModal")
+        .addEventListener("click", event => {
+            if (event.target.id === "receiptModal") {
+                closeReceipt();
+            }
+        });
+});
+</script>
+
+<script src="auth.js" defer></script>
+
+</body>
+</html>

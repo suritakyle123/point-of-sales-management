@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAZBEAR | Business Setup</title>
+
+    <script src="auth-guard.js"></script>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3f8;
+            color: #333;
+        }
+
+        .main-content {
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .page-header p {
+            margin-top: 7px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .profile-picture-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: white;
+            border: 1px solid #e8e1ee;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+        }
+
+        .profile-picture-preview {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #76519a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .profile-picture-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .profile-picture-details h3 {
+            color: #3b264d;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .profile-picture-details p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .profile-picture-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .profile-picture-actions .btn {
+            padding: 9px 14px;
+            font-size: 13px;
+        }
+
+        #profilePictureInput {
+            display: none;
+        }
+
+        #profilePictureMessage {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .welcome-section {
+            background: white;
+            border: 1px solid #e8e1ee;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+        }
+
+        .welcome-section h2 {
+            color: #76519a;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid #e8e1ee;
+            border-radius: 10px;
+            padding: 23px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header {
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+            color: #333;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #76519a;
+        }
+
+        .form-group small {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #76519a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #624080;
+        }
+
+        .btn-secondary {
+            background: #eee8f3;
+            color: #76519a;
+        }
+
+        .btn-secondary:hover {
+            background: #e1d6eb;
+        }
+
+        .form-message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .settings-info {
+            padding-left: 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .profile-picture-section {
+                align-items: flex-start;
+                padding: 15px;
+            }
+
+            .profile-picture-preview {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>FAZBEAR</h2>
+            <p>Inventory Management</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="cashier-history.html" class="nav-link">Cashier History</a>
+            <a href="account.html" class="nav-link">Employee Accounts</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="stock-in.html" class="nav-link">Stock In</a>
+            <a href="business-setup.html" class="nav-link active">Business Setup</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Log Out
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Business Setup</h1>
+                <p>Configure your business information and preferences.</p>
+            </div>
+        </header>
+
+        <!-- PROFILE PICTURE -->
+        <section class="profile-picture-section">
+
+            <div class="profile-picture-preview" id="profilePictureAvatar">
+                <span id="profilePictureInitial">A</span>
+                <img id="profilePictureImage" alt="Profile Picture">
+            </div>
+
+            <div class="profile-picture-details">
+                <h3>Profile Picture</h3>
+                <p>Upload a picture for your account. JPG, PNG, or WEBP. Maximum 2MB.</p>
+
+                <input
+                    type="file"
+                    id="profilePictureInput"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <div class="profile-picture-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="chooseProfilePicture"
+                    >
+                        Choose Picture
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="saveProfilePicture"
+                        style="display:none;"
+                    >
+                        Save Picture
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="cancelProfilePicture"
+                        style="display:none;"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p id="profilePictureMessage" role="status" aria-live="polite"></p>
+            </div>
+
+        </section>
+
+        <!-- BUSINESS PREVIEW -->
+        <section class="welcome-section">
+            <div>
+                <h2 id="setupBusinessPreview">My Business</h2>
+                <p id="setupBusinessTypePreview">
+                    Your business information will appear here.
+                </p>
+            </div>
+        </section>
+
+        <!-- BUSINESS INFORMATION -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <h2>Business Information</h2>
+                <p>Update only the information you want to change.</p>
+            </div>
+
+            <form id="businessSetupForm" novalidate>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="businessName">Business Name</label>
+                        <input
+                            type="text"
+                            id="businessName"
+                            name="businessName"
+                            placeholder="e.g. FAZBEAR General Merchandise"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessType">Business Type</label>
+                        <select id="businessType" name="businessType">
+                            <option value="">Select Business Type</option>
+                            <option value="Sari-Sari Store">Sari-Sari Store</option>
+                            <option value="Convenience Store">Convenience Store</option>
+                            <option value="Grocery Store">Grocery Store</option>
+                            <option value="Retail Shop">Retail Shop</option>
+                            <option value="Food Business">Food Business</option>
+                            <option value="Clothing Store">Clothing Store</option>
+                            <option value="Electronics Store">Electronics Store</option>
+                            <option value="Online Shop">Online Shop</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName">Owner Name</label>
+                        <input
+                            type="text"
+                            id="ownerName"
+                            name="ownerName"
+                            placeholder="Enter business owner's name"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessContact">Contact Number</label>
+                        <input
+                            type="tel"
+                            id="businessContact"
+                            name="businessContact"
+                            placeholder="e.g. 09XXXXXXXXX"
+                            maxlength="20"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="businessEmail"
+                            name="businessEmail"
+                            placeholder="business@example.com"
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessAddress">Business Address</label>
+                        <textarea
+                            id="businessAddress"
+                            name="businessAddress"
+                            rows="3"
+                            maxlength="300"
+                            placeholder="Enter street, barangay, city, and province"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="defaultMinimumStock">Default Minimum Stock</label>
+                        <input
+                            type="number"
+                            id="defaultMinimumStock"
+                            name="defaultMinimumStock"
+                            min="0"
+                            step="1"
+                        >
+
+                        <small>
+                            Suggested minimum when setting up new products.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="reset"
+                        id="resetBusinessSetup"
+                        class="btn btn-secondary"
+                    >
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Business Settings
+                    </button>
+
+                </div>
+
+                <p
+                    id="businessSetupMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+        <!-- ABOUT SETTINGS -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <h2>About These Settings</h2>
+                <p>Keep your business information accurate.</p>
+            </div>
+
+            <ul class="settings-info">
+                <li>Your business name identifies your inventory workspace.</li>
+                <li>
+                    Contact details help identify the business responsible
+                    for managing the inventory.
+                </li>
+                <li>
+                    Your currency preference controls how monetary values
+                    should be displayed.
+                </li>
+                <li>
+                    The default minimum stock is a suggested starting
+                    value; each product can have its own minimum level.
+                </li>
+            </ul>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+/* =========================================
+   INDEPENDENT BUSINESS FIELD UPDATES
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const businessForm = document.getElementById("businessSetupForm");
+
+    if (!businessForm) return;
+
+    const businessFields = [
+        "businessName",
+        "businessType",
+        "ownerName",
+        "businessContact",
+        "businessEmail",
+        "businessAddress",
+        "defaultMinimumStock"
+    ];
+
+    const originalValues = {};
+
+    // Wait for the business settings loader in script.js to populate fields.
+    function captureOriginalValues() {
+        businessFields.forEach(function (fieldName) {
+            const field = document.getElementById(fieldName);
+
+            if (field) {
+                originalValues[fieldName] = field.value;
+            }
+        });
+    }
+
+    // Capture values after the initial settings have loaded.
+    setTimeout(captureOriginalValues, 500);
+
+    businessForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const message = document.getElementById("businessSetupMessage");
+        const submitButton = businessForm.querySelector('button[type="submit"]');
+
+        const changedData = {};
+
+        businessFields.forEach(function (fieldName) {
+            const field = document.getElementById(fieldName);
+
+            if (!field) return;
+
+            const currentValue = field.value.trim();
+            const originalValue = originalValues[fieldName];
+
+            if (currentValue !== originalValue) {
+                changedData[fieldName] = currentValue;
+            }
+        });
+
+        if (Object.keys(changedData).length === 0) {
+            message.textContent = "No changes detected.";
+            message.style.color = "#c0392b";
+            return;
+        }
+
+        // Validate only fields that were changed.
+        if (
+            Object.prototype.hasOwnProperty.call(changedData, "businessEmail") &&
+            changedData.businessEmail !== "" &&
+            !document.getElementById("businessEmail").checkValidity()
+        ) {
+            message.textContent = "Please enter a valid email address.";
+            message.style.color = "#c0392b";
+            return;
+        }
+
+        if (
+            Object.prototype.hasOwnProperty.call(changedData, "defaultMinimumStock")
+        ) {
+            const minimumStock = changedData.defaultMinimumStock;
+
+            if (
+                minimumStock === "" ||
+                !Number.isInteger(Number(minimumStock)) ||
+                Number(minimumStock) < 0
+            ) {
+                message.textContent =
+                    "Default Minimum Stock must be a whole number of 0 or higher.";
+
+                message.style.color = "#c0392b";
+                return;
+            }
+        }
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Saving...";
+        }
+
+        message.textContent = "Saving changes...";
+        message.style.color = "#76519a";
+
+        try {
+            const response = await fetch("api/business.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify(changedData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to update business settings."
+                );
+            }
+
+            // Reload the latest saved business information.
+            if (typeof loadBusinessSettings === "function") {
+                await loadBusinessSettings();
+            }
+
+            // Update original values after successful save.
+            captureOriginalValues();
+
+            message.textContent =
+                result.message || "Business settings updated successfully.";
+
+            message.style.color = "#26834a";
+
+        } catch (error) {
+            console.error("Business settings error:", error);
+
+            message.textContent =
+                error.message || "Unable to save business settings.";
+
+            message.style.color = "#c0392b";
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Save Business Settings";
+            }
+        }
+    });
+
+    businessForm.addEventListener("reset", function () {
+        setTimeout(function () {
+            captureOriginalValues();
+        }, 100);
+    });
+
+});
+
+
+/* =========================================
+   PROFILE PICTURE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API = "api/profile-picture.php";
+
+    const input = document.getElementById("profilePictureInput");
+    const chooseButton = document.getElementById("chooseProfilePicture");
+    const saveButton = document.getElementById("saveProfilePicture");
+    const cancelButton = document.getElementById("cancelProfilePicture");
+    const image = document.getElementById("profilePictureImage");
+    const initial = document.getElementById("profilePictureInitial");
+    const message = document.getElementById("profilePictureMessage");
+
+    let selectedFile = null;
+    let previousImage = "";
+    let previewUrl = null;
+
+    function showMessage(text, success = false) {
+        message.textContent = text;
+        message.style.color = success ? "#26834a" : "#c0392b";
+    }
+
+    function displayImage(path) {
+        if (path) {
+            image.src = path + (path.includes("?") ? "&" : "?") + "t=" + Date.now();
+            image.style.display = "block";
+            initial.style.display = "none";
+        } else {
+            image.removeAttribute("src");
+            image.style.display = "none";
+            initial.style.display = "block";
+        }
+    }
+
+    async function readResponse(response) {
+        const responseText = await response.text();
+
+        try {
+            return JSON.parse(responseText);
+        } catch (error) {
+            throw new Error(
+                "Invalid server response. Please check api/profile-picture.php."
+            );
+        }
+    }
+
+    async function loadProfilePicture() {
+        try {
+            const response = await fetch(API, {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            const result = await readResponse(response);
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to load profile picture."
+                );
+            }
+
+            previousImage = result.profile_image || "";
+            displayImage(previousImage);
+
+        } catch (error) {
+            showMessage(error.message);
+        }
+    }
+
+    chooseButton.addEventListener("click", function () {
+        input.click();
+    });
+
+    input.addEventListener("change", function () {
+        const file = input.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            showMessage("Please select a JPG, PNG, or WEBP image.");
+            input.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            showMessage("Image must not exceed 2MB.");
+            input.value = "";
+            return;
+        }
+
+        selectedFile = file;
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+
+        image.src = previewUrl;
+        image.style.display = "block";
+        initial.style.display = "none";
+
+        saveButton.style.display = "inline-block";
+        cancelButton.style.display = "inline-block";
+
+        showMessage("Picture selected. Click Save Picture to upload.", true);
+    });
+
+    saveButton.addEventListener("click", async function () {
+
+        if (!selectedFile) {
+            showMessage("Please choose a picture first.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("profile_picture", selectedFile);
+
+        saveButton.disabled = true;
+        chooseButton.disabled = true;
+
+        showMessage("Uploading picture...", true);
+
+        try {
+            const response = await fetch(API, {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            });
+
+            const result = await readResponse(response);
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Failed to upload picture."
+                );
+            }
+
+            previousImage = result.profile_image || "";
+
+            selectedFile = null;
+            input.value = "";
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            displayImage(previousImage);
+
+            saveButton.style.display = "none";
+            cancelButton.style.display = "none";
+
+            showMessage("Profile picture saved successfully.", true);
+
+        } catch (error) {
+            showMessage(error.message);
+        } finally {
+            saveButton.disabled = false;
+            chooseButton.disabled = false;
+        }
+    });
+
+    cancelButton.addEventListener("click", function () {
+
+        selectedFile = null;
+        input.value = "";
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        displayImage(previousImage);
+
+        saveButton.style.display = "none";
+        cancelButton.style.display = "none";
+
+        showMessage("");
+    });
+
+    loadProfilePicture();
+
+});
+</script>
+
+</body>
+</html>
